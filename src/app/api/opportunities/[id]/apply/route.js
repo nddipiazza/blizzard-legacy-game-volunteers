@@ -2,7 +2,7 @@ import connectDB from '@/lib/mongodb';
 import Opportunity from '@/models/Opportunity';
 import User from '@/models/User';
 import { getServerSession } from 'next-auth/next';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { authOptions } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 
 export async function POST(request, { params }) {

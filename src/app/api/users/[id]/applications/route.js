@@ -2,7 +2,7 @@ import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
 import Opportunity from '@/models/Opportunity';
 import { getServerSession } from 'next-auth/next';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { authOptions } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 
 // Get a user's applications

@@ -3,8 +3,9 @@ import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from '@/lib/auth';
 import { NextAuthProvider } from "@/components/NextAuthProvider";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,8 +18,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Blizzard Legacy Game Volunteer Platform",
-  description: "Join our community of C++ game developers volunteering to help maintain Blizzard's legacy games like StarCraft 2.",
+  metadataBase: new URL(site.url),
+  title: { default: "FixSC2 — StarCraft II Community Engineering", template: "%s · FixSC2" },
+  description: site.description,
+  openGraph: { title: "FixSC2", description: site.description, url: site.url, siteName: "FixSC2", type: "website" },
 };
 
 export default async function RootLayout({ children }) {

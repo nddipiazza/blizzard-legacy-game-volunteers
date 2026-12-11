@@ -1,158 +1,62 @@
-# Blizzard Legacy Game Volunteer Platform
+# FixSC2
 
-A modern web application for recruiting C++ game software engineers to volunteer on Blizzard's legacy software, specifically StarCraft 2 and other legacy titles.
+Source for [fixsc2.com](https://fixsc2.com), a volunteer engineering effort for StarCraft II.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https%3A%2F%2Fgithub.com%2Fyourusername%2Fblizzard-legacy-game-volunteer-platform)
+The site does three things:
 
-## 🌊 Motivation
+1. **Ladder integrity report** (`/ladder-integrity`). A sourced record of the exploits hitting ranked play in 2026, including replay hijacking, drop hacks and streamer targeting, plus what players can do and the fixes we propose. Content lives in `src/content/ladder-integrity.js`.
+2. **Co-op commanders** (`/coop`). Original commander concepts for co-op missions. Content lives in `src/content/coop.js`, and new concepts are welcome as pull requests.
+3. **Volunteer opportunities** (`/opportunities`). Engineering tasks volunteers can sign up for, backed by MongoDB.
 
-This platform was inspired by the challenges faced by legacy Blizzard games since Microsoft's acquisition of Blizzard/Activision. As support for beloved titles like StarCraft 2 has become more difficult and expensive to maintain, we aim to create a community-driven solution.
+## Starfall Command
 
-[![Blizzard Legacy Game Support Video](https://img.youtube.com/vi/uA7Qqlkwhw8/0.jpg)](https://www.youtube.com/watch?v=uA7Qqlkwhw8)
+[Starfall Command](https://www.rowbose.com/starfall-command) is an RTS built by the FixSC2 team to show we can build and maintain the systems StarCraft II needs fixed. **Code contributions should go to the Starfall Command repository.** This repository is for the website and its content.
 
-*Watch: Discussion about the challenges facing legacy Blizzard games that inspired this platform.*
+## Updating the ladder report
 
-Our mission is to connect passionate, experienced game developers with the games they love, allowing them to volunteer their time and expertise to help maintain and improve these legacy titles. 
+Edit `src/content/ladder-integrity.js`:
 
-The platform's goals are:
+- Update `lastReviewed`.
+- Every exploit entry needs at least one public source (forum post, clip, article).
+- Use status `Player reported` until Blizzard confirms the mechanism.
 
-1. Build a community of experienced C++ game developer volunteers
-2. Create a formal proposal for Blizzard to establish a "Legacy Game Volunteer Platform Manager" position who will:
-   - Identify, prioritize, and assign issues affecting legacy games to qualified community volunteers
-   - Facilitate code reviews and integration of community contributions
-3. Eventually become a formal Blizzard entity, creating a structured volunteer program similar to an internship
+## Local development
 
-We recognize that this initiative may still require resources from Blizzard for management and oversight. If necessary, we're prepared to explore crowdfunding options to support these roles.
-
-## 🌟 Features
-
-- User registration and authentication
-- Browse and search volunteer opportunities
-- Apply to opportunities that match your skills
-- Track application status
-- Admin dashboard for project leads
-- Skill-matching system for C++ game developers
-- Responsive, modern UI
-
-## 🛠️ Technology Stack
-
-- **Frontend**: Next.js with App Router, React, TailwindCSS, Framer Motion
-- **Backend**: Next.js API Routes
-- **Database**: MongoDB with Mongoose ODM
-- **Authentication**: NextAuth.js
-- **Form Handling**: React Hook Form
-- **Styling**: TailwindCSS
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18.17.0 or later
-- MongoDB instance (local or Atlas)
-
-### Hosting Options
-
-This application can be deployed to:
-
-1. **[Vercel](https://vercel.com)** (Recommended) - Click the "Deploy with Vercel" button above
-2. **[Railway](https://railway.app)** - Platform-as-a-service with easy MongoDB integration
-3. **[Netlify](https://netlify.com)** - Simple deployment with continuous integration
-4. **Self-hosted** - Using Docker (Dockerfile included)
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment instructions.
-
-### Environment Setup
-
-1. Clone the repository
-2. Create a MongoDB database (two options):
-   
-   **Option A: Local MongoDB** (for development)
-   ```bash
-   docker run --name blizzard-mongodb -p 27017:27017 -v blizzard-mongo-data:/data/db -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=adminpassword -d mongo:latest
-   ```
-   
-   **Option B: MongoDB Atlas** (for production)
-   - Create a free account on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-   - Create a cluster, database user, and configure network access
-   - Get your connection string (See detailed guide in DEPLOYMENT.md)
-
-3. Create a `.env.local` file in the root directory with the following variables:
-
-   For local MongoDB:
-   ```
-   MONGODB_URI=mongodb://admin:adminpassword@localhost:27017/blizzard?authSource=admin
-   NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_SECRET=your_nextauth_secret
-   ```
-
-   For MongoDB Atlas:
-   ```
-   MONGODB_URI=mongodb+srv://<username>:<password>@your-cluster.mongodb.net/blizzard?retryWrites=true&w=majority
-   NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_SECRET=your_nextauth_secret
-   ```
-
-> Note: The NEXTAUTH_SECRET should be a secure random string. You can generate one with: `openssl rand -base64 32`
-
-### Installation
-
-Install dependencies:
+Requires Node.js 20.9 or later.
 
 ```bash
+cp .env.example .env.local   # fill in MONGODB_URI and NEXTAUTH_SECRET
 npm install
-```
-
-### Development
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Run mongodb using docker.
-
-We will create a folder called /blizzard
+For a local database:
 
 ```bash
-docker run --name blizzard-mongodb -p 27017:27017 -v blizzard-mongo-data:/data/db -e MONGO_INITDB_ROOT_USERNAME=admin -e MONGO_INITDB_ROOT_PASSWORD=adminpassword -d mongo:latest
+docker run --name fixsc2-mongo -p 27017:27017 -d mongo:8
+# MONGODB_URI=mongodb://localhost:27017/blizzard
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
-
-### Build and Production
-
-Build for production:
+Seed an admin user and the starter opportunities (safe to re-run, it never deletes data):
 
 ```bash
-npm run build
+ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-one' npm run seed
 ```
 
-Start the production server:
+## Scripts
 
-```bash
-npm start
-```
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server on port 3000 |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm test` | Jest tests |
+| `npm run seed` | Upsert admin user and starter opportunities |
 
-## 📁 Project Structure
+## Stack
 
-- `src/app` - Next.js App Router pages and API routes
-- `src/components` - Reusable React components
-- `src/lib` - Utility functions and configuration
-- `src/models` - Mongoose database models
+Next.js 16 (App Router), React 19, Tailwind CSS 4, NextAuth 4 (credentials, JWT sessions), MongoDB via Mongoose 9. Hosted on Vercel with MongoDB Atlas. See [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## 🔒 Authentication
+## License
 
-The platform uses NextAuth.js for authentication with:
-- Credentials Provider (email/password)
-- MongoDB adapter for session management
-
-## 👥 User Roles
-
-- **Volunteer**: Can browse opportunities, apply, and track applications
-- **Project Lead**: Can create opportunities and review applications
-- **Admin**: Has full access to manage the platform
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT. StarCraft is a trademark of Blizzard Entertainment, Inc. This is a fan project and is not affiliated with or endorsed by Blizzard.

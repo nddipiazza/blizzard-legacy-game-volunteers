@@ -100,7 +100,7 @@ export default function ProfilePage() {
   if (status === 'loading' || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-sky-500"></div>
       </div>
     );
   }
@@ -112,7 +112,7 @@ export default function ProfilePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="bg-white rounded-lg shadow-md overflow-hidden"
+          className="bg-slate-900 rounded-lg shadow-md overflow-hidden"
         >
           <div className="bg-gradient-to-r from-blue-800 to-blue-600 px-6 py-4">
             <h1 className="text-2xl font-bold text-white">Your Profile</h1>
@@ -120,13 +120,13 @@ export default function ProfilePage() {
           
           <div className="p-6">
             {successMessage && (
-              <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-md mb-6">
+              <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-4 py-3 rounded-md mb-6">
                 {successMessage}
               </div>
             )}
             
             {errorMessage && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-6">
+              <div className="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded-md mb-6">
                 {errorMessage}
               </div>
             )}
@@ -135,16 +135,16 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Basic Information */}
                 <div className="space-y-4">
-                  <h2 className="text-xl font-bold text-gray-900 border-b pb-2">Basic Information</h2>
+                  <h2 className="text-xl font-bold text-white border-b pb-2">Basic Information</h2>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       Full Name
                     </label>
                     <input
                       {...register('name', { required: 'Name is required' })}
                       type="text"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-slate-700 rounded-md focus:ring-sky-500 focus:border-sky-500 text-white"
                     />
                     {errors.name && (
                       <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
@@ -152,7 +152,7 @@ export default function ProfilePage() {
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       Email Address
                     </label>
                     <input
@@ -164,7 +164,7 @@ export default function ProfilePage() {
                         }
                       })}
                       type="email"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-700 bg-gray-100"
+                      className="w-full px-4 py-2 border border-slate-700 rounded-md focus:ring-sky-500 focus:border-sky-500 text-slate-300 bg-slate-900"
                       disabled
                     />
                     {errors.email && (
@@ -173,7 +173,7 @@ export default function ProfilePage() {
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       Years of Experience
                     </label>
                     <input
@@ -184,7 +184,7 @@ export default function ProfilePage() {
                       })}
                       type="number"
                       min="0"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-slate-700 rounded-md focus:ring-sky-500 focus:border-sky-500 text-white"
                     />
                     {errors.yearsExperience && (
                       <p className="mt-1 text-sm text-red-600">{errors.yearsExperience.message}</p>
@@ -192,13 +192,13 @@ export default function ProfilePage() {
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       Bio
                     </label>
                     <textarea
                       {...register('bio')}
                       rows="4"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-slate-700 rounded-md focus:ring-sky-500 focus:border-sky-500 text-white"
                       placeholder="Tell us about yourself, your background, and experience with game development"
                     ></textarea>
                   </div>
@@ -206,10 +206,10 @@ export default function ProfilePage() {
                 
                 {/* Skills and Social Links */}
                 <div className="space-y-4">
-                  <h2 className="text-xl font-bold text-gray-900 border-b pb-2">Skills & Social Links</h2>
+                  <h2 className="text-xl font-bold text-white border-b pb-2">Skills & Social Links</h2>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       Select Your Skills
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -220,9 +220,9 @@ export default function ProfilePage() {
                             type="checkbox"
                             value={skill}
                             {...register('skills')}
-                            className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                            className="h-4 w-4 text-sky-400 border-slate-700 rounded focus:ring-sky-500"
                           />
-                          <label htmlFor={`skill-${skill}`} className="ml-2 text-sm text-gray-800">
+                          <label htmlFor={`skill-${skill}`} className="ml-2 text-sm text-slate-200">
                             {skill}
                           </label>
                         </div>
@@ -231,37 +231,37 @@ export default function ProfilePage() {
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       GitHub Profile
                     </label>
                     <input
                       {...register('githubProfile')}
                       type="url"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-slate-700 rounded-md focus:ring-sky-500 focus:border-sky-500 text-white"
                       placeholder="https://github.com/yourusername"
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       LinkedIn Profile
                     </label>
                     <input
                       {...register('linkedinProfile')}
                       type="url"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-slate-700 rounded-md focus:ring-sky-500 focus:border-sky-500 text-white"
                       placeholder="https://linkedin.com/in/yourusername"
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-800 mb-1">
+                    <label className="block text-sm font-medium text-slate-200 mb-1">
                       Portfolio Website
                     </label>
                     <input
                       {...register('portfolioUrl')}
                       type="url"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                      className="w-full px-4 py-2 border border-slate-700 rounded-md focus:ring-sky-500 focus:border-sky-500 text-white"
                       placeholder="https://yourportfolio.com"
                     />
                   </div>
@@ -272,7 +272,7 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-blue-300"
+                  className="inline-flex items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-sky-600 hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 disabled:bg-blue-300"
                 >
                   {saving ? (
                     <>

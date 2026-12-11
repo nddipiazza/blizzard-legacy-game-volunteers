@@ -244,7 +244,7 @@ export default function AdminDashboardPage() {
   if (status === 'loading' || (status === 'authenticated' && loading)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-sky-500"></div>
       </div>
     );
   }
@@ -261,19 +261,19 @@ export default function AdminDashboardPage() {
           <h1 className="text-3xl font-bold mb-2">
             Admin Dashboard
           </h1>
-          <p className="text-gray-600">
+          <p className="text-slate-400">
             Manage volunteer opportunities and applications
           </p>
         </motion.div>
         
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md mb-8">
+          <div className="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded-md mb-8">
             {error}
           </div>
         )}
         
         {successMessage && (
-          <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-md mb-8">
+          <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-4 py-3 rounded-md mb-8">
             {successMessage}
           </div>
         )}
@@ -281,7 +281,7 @@ export default function AdminDashboardPage() {
         <div className="mb-8">
           <button 
             onClick={() => setShowCreateModal(true)}
-            className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 flex items-center"
+            className="px-6 py-3 bg-sky-600 text-white rounded-md hover:bg-sky-500 flex items-center"
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
@@ -292,12 +292,12 @@ export default function AdminDashboardPage() {
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Opportunities list */}
-          <div className="lg:col-span-1 bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Volunteer Opportunities</h2>
+          <div className="lg:col-span-1 bg-slate-900 rounded-lg shadow-md p-6">
+            <h2 className="text-xl font-bold text-white mb-4">Volunteer Opportunities</h2>
             
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-sky-500"></div>
               </div>
             ) : opportunities.length > 0 ? (
               <div className="space-y-4">
@@ -306,8 +306,8 @@ export default function AdminDashboardPage() {
                     key={opp._id} 
                     className={`border rounded-md p-4 cursor-pointer transition-colors duration-200 ${
                       selectedOpportunity && selectedOpportunity._id === opp._id
-                        ? 'border-blue-500 bg-blue-50'
-                        : 'border-gray-200 hover:border-blue-300 hover:bg-blue-50'
+                        ? 'border-sky-500 bg-slate-800'
+                        : 'border-slate-800 hover:border-sky-400 hover:bg-slate-800'
                     }`}
                     onClick={() => handleViewApplicants(opp._id)}
                   >
@@ -315,35 +315,35 @@ export default function AdminDashboardPage() {
                       <h3 className="font-medium">{opp.title}</h3>
                       <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                         opp.status === 'open' 
-                          ? 'bg-green-100 text-green-800' 
+                          ? 'bg-emerald-500/15 text-emerald-300' 
                           : opp.status === 'filled'
-                          ? 'bg-blue-100 text-blue-800'
-                          : 'bg-red-100 text-red-800'
+                          ? 'bg-sky-500/10 text-sky-300'
+                          : 'bg-red-500/15 text-red-300'
                       }`}>
                         {opp.status.charAt(0).toUpperCase() + opp.status.slice(1)}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3 line-clamp-2">{opp.description}</p>
+                    <p className="text-sm text-slate-400 mb-3 line-clamp-2">{opp.description}</p>
                     <div className="flex flex-wrap gap-2 mb-3">
                       {opp.skillsNeeded.slice(0, 3).map((skill) => (
                         <span 
                           key={skill} 
-                          className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded"
+                          className="bg-sky-500/10 text-sky-300 text-xs px-2 py-1 rounded"
                         >
                           {skill}
                         </span>
                       ))}
                       {opp.skillsNeeded.length > 3 && (
-                        <span className="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">
+                        <span className="bg-slate-900 text-slate-200 text-xs px-2 py-1 rounded">
                           +{opp.skillsNeeded.length - 3} more
                         </span>
                       )}
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-slate-400">
                         {opp.applicants?.length || 0} applicant(s)
                       </span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-slate-400">
                         Posted: {new Date(opp.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -351,8 +351,8 @@ export default function AdminDashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 border border-dashed border-gray-300 rounded-md">
-                <p className="text-gray-500">No opportunities available</p>
+              <div className="text-center py-8 border border-dashed border-slate-700 rounded-md">
+                <p className="text-slate-400">No opportunities available</p>
               </div>
             )}
           </div>
@@ -363,22 +363,22 @@ export default function AdminDashboardPage() {
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="bg-white rounded-lg shadow-md p-6"
+                className="bg-slate-900 rounded-lg shadow-md p-6"
               >
                 <div className="flex justify-between items-start mb-6">
-                  <h2 className="text-xl font-bold text-gray-900">{selectedOpportunity.title}</h2>
+                  <h2 className="text-xl font-bold text-white">{selectedOpportunity.title}</h2>
                   <div className="flex space-x-2">
                     <div className="relative inline-block">
                       <select
                         value={selectedOpportunity.status}
                         onChange={(e) => handleUpdateStatus(selectedOpportunity._id, e.target.value)}
-                        className="appearance-none px-4 py-1 pr-8 border border-gray-300 rounded-md bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="appearance-none px-4 py-1 pr-8 border border-slate-700 rounded-md bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
                       >
                         <option value="open">Open</option>
                         <option value="filled">Filled</option>
                         <option value="closed">Closed</option>
                       </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-300">
                         <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
@@ -398,89 +398,89 @@ export default function AdminDashboardPage() {
                 </div>
                 
                 <div className="border-b pb-4 mb-6">
-                  <p className="mb-4 text-gray-600">{selectedOpportunity.description}</p>
+                  <p className="mb-4 text-slate-400">{selectedOpportunity.description}</p>
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <h3 className="text-sm font-medium text-gray-500">Time Commitment</h3>
-                      <p className="text-gray-900">{selectedOpportunity.timeCommitment}</p>
+                      <h3 className="text-sm font-medium text-slate-400">Time Commitment</h3>
+                      <p className="text-white">{selectedOpportunity.timeCommitment}</p>
                     </div>
                     <div>
-                      <h3 className="text-sm font-medium text-gray-500">Project</h3>
-                      <p className="text-gray-900">{selectedOpportunity.project}</p>
+                      <h3 className="text-sm font-medium text-slate-400">Project</h3>
+                      <p className="text-white">{selectedOpportunity.project}</p>
                     </div>
                     <div>
-                      <h3 className="text-sm font-medium text-gray-500">Created By</h3>
-                      <p className="text-gray-900">{selectedOpportunity.createdBy?.name || 'Unknown'}</p>
+                      <h3 className="text-sm font-medium text-slate-400">Created By</h3>
+                      <p className="text-white">{selectedOpportunity.createdBy?.name || 'Unknown'}</p>
                     </div>
                     <div>
-                      <h3 className="text-sm font-medium text-gray-500">Date Created</h3>
-                      <p className="text-gray-900">{new Date(selectedOpportunity.createdAt).toLocaleDateString()}</p>
+                      <h3 className="text-sm font-medium text-slate-400">Date Created</h3>
+                      <p className="text-white">{new Date(selectedOpportunity.createdAt).toLocaleDateString()}</p>
                     </div>
                   </div>
                 </div>
                 
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Applicants ({applicants.length})</h3>
+                <h3 className="text-lg font-bold text-white mb-4">Applicants ({applicants.length})</h3>
                 
                 {applicants.length > 0 ? (
                   <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-gray-200">
-                      <thead className="bg-gray-50">
+                    <table className="min-w-full divide-y divide-slate-800">
+                      <thead className="bg-slate-950">
                         <tr>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                             Name
                           </th>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                             Skills
                           </th>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                             Experience
                           </th>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                             Applied On
                           </th>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                             Status
                           </th>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                             Action
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
+                      <tbody className="bg-slate-900 divide-y divide-slate-800">
                         {applicants.map((applicant) => (
                           <tr key={applicant._id}>
                             <td className="px-6 py-4 whitespace-nowrap">
-                              <div className="text-sm font-medium text-gray-900">{applicant.name}</div>
-                              <div className="text-sm text-gray-500">{applicant.email}</div>
+                              <div className="text-sm font-medium text-white">{applicant.name}</div>
+                              <div className="text-sm text-slate-400">{applicant.email}</div>
                             </td>
                             <td className="px-6 py-4">
                               <div className="flex flex-wrap gap-1">
                                 {(applicant.skills || []).map((skill) => (
-                                  <span key={skill} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                                  <span key={skill} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-sky-500/10 text-sky-300">
                                     {skill}
                                   </span>
                                 ))}
                                 {(!applicant.skills || applicant.skills.length === 0) && (
-                                  <span className="text-sm text-gray-500">None specified</span>
+                                  <span className="text-sm text-slate-400">None specified</span>
                                 )}
                               </div>
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap">
-                              <div className="text-sm text-gray-900">{applicant.yearsExperience || 0} years</div>
+                              <div className="text-sm text-white">{applicant.yearsExperience || 0} years</div>
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap">
-                              <div className="text-sm text-gray-900">
+                              <div className="text-sm text-white">
                                 {new Date(applicant.appliedAt).toLocaleDateString()}
                               </div>
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap">
                               <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
                                 applicant.applicationStatus === 'accepted'
-                                  ? 'bg-green-100 text-green-800'
+                                  ? 'bg-emerald-500/15 text-emerald-300'
                                   : applicant.applicationStatus === 'rejected'
-                                  ? 'bg-red-100 text-red-800'
-                                  : 'bg-yellow-100 text-yellow-800'
+                                  ? 'bg-red-500/15 text-red-300'
+                                  : 'bg-amber-500/15 text-amber-300'
                               }`}>
                                 {applicant.applicationStatus.charAt(0).toUpperCase() + applicant.applicationStatus.slice(1)}
                               </span>
@@ -490,13 +490,13 @@ export default function AdminDashboardPage() {
                                 <select
                                   value={applicant.applicationStatus}
                                   onChange={(e) => handleUpdateApplicantStatus(selectedOpportunity._id, applicant._id, e.target.value)}
-                                  className="appearance-none px-3 py-1 pr-8 border border-gray-300 rounded-md bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                  className="appearance-none px-3 py-1 pr-8 border border-slate-700 rounded-md bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
                                 >
                                   <option value="pending">Pending</option>
                                   <option value="accepted">Accept</option>
                                   <option value="rejected">Reject</option>
                                 </select>
-                                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-300">
                                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
                                   </svg>
@@ -509,19 +509,19 @@ export default function AdminDashboardPage() {
                     </table>
                   </div>
                 ) : (
-                  <div className="text-center py-8 border border-dashed border-gray-300 rounded-md">
-                    <p className="text-gray-500">No applications yet</p>
+                  <div className="text-center py-8 border border-dashed border-slate-700 rounded-md">
+                    <p className="text-slate-400">No applications yet</p>
                   </div>
                 )}
               </motion.div>
             ) : (
-              <div className="bg-white rounded-lg shadow-md p-6 flex items-center justify-center">
+              <div className="bg-slate-900 rounded-lg shadow-md p-6 flex items-center justify-center">
                 <div className="text-center py-12">
-                  <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <svg className="mx-auto h-12 w-12 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
                   </svg>
-                  <h3 className="mt-2 text-sm font-medium text-gray-900">No opportunity selected</h3>
-                  <p className="mt-1 text-sm text-gray-500">Select an opportunity to view details and applicants</p>
+                  <h3 className="mt-2 text-sm font-medium text-white">No opportunity selected</h3>
+                  <p className="mt-1 text-sm text-slate-400">Select an opportunity to view details and applicants</p>
                 </div>
               </div>
             )}
@@ -533,23 +533,23 @@ export default function AdminDashboardPage() {
       {showCreateModal && (
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" onClick={() => setShowCreateModal(false)}></div>
+            <div className="fixed inset-0 bg-slate-600 bg-opacity-75 transition-opacity" onClick={() => setShowCreateModal(false)}></div>
             
-            <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <div className="inline-block align-bottom bg-slate-900 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
               <form onSubmit={handleSubmit(handleCreateOpportunity)}>
-                <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-                  <h3 className="text-lg font-medium leading-6 text-gray-900 mb-4">Create New Opportunity</h3>
+                <div className="bg-slate-900 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                  <h3 className="text-lg font-medium leading-6 text-white mb-4">Create New Opportunity</h3>
                   
                   <div className="space-y-4">
                     <div>
-                      <label htmlFor="title" className="block text-sm font-medium text-gray-700">
+                      <label htmlFor="title" className="block text-sm font-medium text-slate-300">
                         Title
                       </label>
                       <input
                         id="title"
                         type="text"
                         {...register('title', { required: 'Title is required' })}
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                        className="mt-1 block w-full border border-slate-700 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm"
                       />
                       {errors.title && (
                         <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
@@ -557,14 +557,14 @@ export default function AdminDashboardPage() {
                     </div>
                     
                     <div>
-                      <label htmlFor="description" className="block text-sm font-medium text-gray-700">
+                      <label htmlFor="description" className="block text-sm font-medium text-slate-300">
                         Description
                       </label>
                       <textarea
                         id="description"
                         rows="4"
                         {...register('description', { required: 'Description is required' })}
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                        className="mt-1 block w-full border border-slate-700 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm"
                       ></textarea>
                       {errors.description && (
                         <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
@@ -573,7 +573,7 @@ export default function AdminDashboardPage() {
                     
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="project" className="block text-sm font-medium text-gray-700">
+                        <label htmlFor="project" className="block text-sm font-medium text-slate-300">
                           Project
                         </label>
                         <input
@@ -581,12 +581,12 @@ export default function AdminDashboardPage() {
                           type="text"
                           defaultValue="StarCraft 2"
                           {...register('project')}
-                          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                          className="mt-1 block w-full border border-slate-700 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm"
                         />
                       </div>
                       
                       <div>
-                        <label htmlFor="timeCommitment" className="block text-sm font-medium text-gray-700">
+                        <label htmlFor="timeCommitment" className="block text-sm font-medium text-slate-300">
                           Time Commitment
                         </label>
                         <input
@@ -594,7 +594,7 @@ export default function AdminDashboardPage() {
                           type="text"
                           placeholder="e.g. 5-10 hours/week"
                           {...register('timeCommitment', { required: 'Time commitment is required' })}
-                          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                          className="mt-1 block w-full border border-slate-700 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm"
                         />
                         {errors.timeCommitment && (
                           <p className="mt-1 text-sm text-red-600">{errors.timeCommitment.message}</p>
@@ -603,7 +603,7 @@ export default function AdminDashboardPage() {
                     </div>
                     
                     <div>
-                      <label htmlFor="requirements" className="block text-sm font-medium text-gray-700">
+                      <label htmlFor="requirements" className="block text-sm font-medium text-slate-300">
                         Requirements (one per line)
                       </label>
                       <textarea
@@ -611,7 +611,7 @@ export default function AdminDashboardPage() {
                         rows="3"
                         placeholder="e.g. 3+ years C++ experience"
                         {...register('requirements', { required: 'Requirements are required' })}
-                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                        className="mt-1 block w-full border border-slate-700 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm"
                       ></textarea>
                       {errors.requirements && (
                         <p className="mt-1 text-sm text-red-600">{errors.requirements.message}</p>
@@ -619,7 +619,7 @@ export default function AdminDashboardPage() {
                     </div>
                     
                     <div>
-                      <label className="block text-sm font-medium text-gray-700">
+                      <label className="block text-sm font-medium text-slate-300">
                         Skills Needed
                       </label>
                       <div className="mt-2 grid grid-cols-2 gap-2">
@@ -630,9 +630,9 @@ export default function AdminDashboardPage() {
                               type="checkbox"
                               value={skill}
                               {...register('skillsNeeded', { required: 'At least one skill is required' })}
-                              className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                              className="h-4 w-4 text-sky-400 border-slate-700 rounded focus:ring-sky-500"
                             />
-                            <label htmlFor={`skill-${skill}`} className="ml-2 text-sm text-gray-700">
+                            <label htmlFor={`skill-${skill}`} className="ml-2 text-sm text-slate-300">
                               {skill}
                             </label>
                           </div>
@@ -645,16 +645,16 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
                 
-                <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                <div className="bg-slate-950 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
                   <button
                     type="submit"
-                    className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm"
+                    className="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-sky-600 text-base font-medium text-white hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 sm:ml-3 sm:w-auto sm:text-sm"
                   >
                     Create
                   </button>
                   <button
                     type="button"
-                    className="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+                    className="mt-3 w-full inline-flex justify-center rounded-md border border-slate-700 shadow-sm px-4 py-2 bg-slate-900 text-base font-medium text-slate-300 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
                     onClick={() => setShowCreateModal(false)}
                   >
                     Cancel
