@@ -11,7 +11,7 @@ export const site = {
     playUrl: 'https://www.rowbose.com/starfall-command',
     // Override with NEXT_PUBLIC_STARFALL_GITHUB_URL in Vercel if the repository moves.
     githubUrl:
-      process.env.NEXT_PUBLIC_STARFALL_GITHUB_URL || 'https://github.com/nddipiazza/starfall-command',
+      process.env.NEXT_PUBLIC_STARFALL_GITHUB_URL || 'https://github.com/nddipiazza/robos/tree/main/games/robos-rts',
   },
   blizzard: {
     forumHacksThread: 'https://us.forums.blizzard.com/en/sc2/t/quick-update-recent-hacks/33084',

@@ -10,7 +10,7 @@ The site does three things:
 
 ## Starfall Command
 
-[Starfall Command](https://www.rowbose.com/starfall-command) is an RTS built by the FixSC2 team to show we can build and maintain the systems StarCraft II needs fixed. **Code contributions should go to the Starfall Command repository.** This repository is for the website and its content.
+[Starfall Command](https://www.rowbose.com/starfall-command) is a deterministic 2.5D RTS built in Godot 4 by the FixSC2 team, in [`nddipiazza/robos` under `games/robos-rts`](https://github.com/nddipiazza/robos/tree/main/games/robos-rts), built to show we can build and maintain the systems StarCraft II needs fixed. **Code contributions should go to that repository.** This repository is for the website and its content.
 
 ## Updating the ladder report
 

@@ -113,12 +113,14 @@ export default function Home() {
             <p className="eyebrow">Proof of work</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white">We built an RTS: Starfall Command</h2>
             <p className="mt-5 leading-relaxed text-slate-400">
-              Proposals are cheap. Starfall Command is an original real-time strategy game built by the FixSC2 team,
-              and it shows we can build and maintain the kind of
+              Proposals are cheap. Starfall Command is an original, deterministic 2.5D real-time
+              strategy game built in Godot 4 by the FixSC2 team. It shows we can build and maintain the kind of
               systems StarCraft II needs fixed.
             </p>
             <p className="mt-4 leading-relaxed text-slate-400">
-              Development happens in the open. If you want to help improve StarCraft II, the best place to start is a
+              Development happens in the open, in the{' '}
+              <code className="font-mono text-sm text-slate-300">games/robos-rts</code> directory of the robos
+              repository, which also demonstrates KGraph-driven context engineering and AI-assisted game development. If you want to help improve StarCraft II, the best place to start is a
               pull request to Starfall Command.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -140,10 +142,10 @@ export default function Home() {
           <div className="md:col-span-2">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800">
               {[
-                ['Genre', 'Real-time strategy'],
-                ['Platform', 'Web'],
-                ['Built by', 'FixSC2 volunteers'],
-                ['Contributions', 'Welcome on GitHub'],
+                ['Engine', 'Godot 4'],
+                ['Simulation', 'Deterministic, 2.5D'],
+                ['Source', 'Open source'],
+                ['Repository', 'nddipiazza/robos'],
               ].map(([k, v]) => (
                 <div key={k} className="bg-slate-950 p-5">
                   <dt className="text-xs text-slate-500">{k}</dt>
