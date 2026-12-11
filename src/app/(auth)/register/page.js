@@ -168,19 +168,19 @@ export default function Register() {
   };
   
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-950">
       <div className="max-w-md w-full space-y-8">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-white">
             Create your account
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
+          <p className="mt-2 text-center text-sm text-slate-400">
             Or{' '}
-            <Link href="/login" className="font-medium text-blue-600 hover:text-blue-500">
+            <Link href="/login" className="font-medium text-sky-400 hover:text-sky-300">
               sign in to your existing account
             </Link>
           </p>
@@ -194,7 +194,7 @@ export default function Register() {
           transition={{ delay: 0.2, duration: 0.5 }}
         >
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md">
+            <div className="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded-md">
               <p className="font-medium">{error.split(' - ')[0]}</p>
               {error.includes(' - ') && (
                 <ul className="mt-2 text-sm list-disc pl-5">
@@ -214,8 +214,8 @@ export default function Register() {
                 type="text"
                 autoComplete="name"
                 className={`appearance-none rounded-t-md relative block w-full px-3 py-3 border ${
-                  errors.name ? 'border-red-300' : 'border-gray-300'
-                } placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10`}
+                  errors.name ? 'border-red-500/50' : 'border-slate-700'
+                } placeholder-slate-500 text-white focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10`}
                 placeholder="Full name"
                 {...register('name', { required: 'Full name is required' })}
               />
@@ -230,8 +230,8 @@ export default function Register() {
                 type="email"
                 autoComplete="email"
                 className={`appearance-none relative block w-full px-3 py-3 border ${
-                  errors.email ? 'border-red-300' : 'border-gray-300'
-                } placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10`}
+                  errors.email ? 'border-red-500/50' : 'border-slate-700'
+                } placeholder-slate-500 text-white focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10`}
                 placeholder="Email address"
                 {...register('email', { 
                   required: 'Email is required',
@@ -251,8 +251,8 @@ export default function Register() {
                 id="password"
                 type="password"
                 className={`appearance-none relative block w-full px-3 py-3 border ${
-                  errors.password ? 'border-red-300' : 'border-gray-300'
-                } placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10`}
+                  errors.password ? 'border-red-500/50' : 'border-slate-700'
+                } placeholder-slate-500 text-white focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10`}
                 placeholder="Password (min 6 characters)"
                 {...register('password', { 
                   required: 'Password is required',
@@ -272,8 +272,8 @@ export default function Register() {
                 id="passwordConfirm"
                 type="password"
                 className={`appearance-none rounded-b-md relative block w-full px-3 py-3 border ${
-                  errors.passwordConfirm ? 'border-red-300' : 'border-gray-300'
-                } placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10`}
+                  errors.passwordConfirm ? 'border-red-500/50' : 'border-slate-700'
+                } placeholder-slate-500 text-white focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10`}
                 placeholder="Confirm password"
                 {...register('passwordConfirm', { 
                   required: 'Please confirm your password',
@@ -291,20 +291,20 @@ export default function Register() {
             <input
               id="terms"
               type="checkbox"
-              className={`h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded ${
+              className={`h-4 w-4 text-sky-400 focus:ring-sky-500 border-slate-700 rounded ${
                 errors.terms ? 'border-red-500' : ''
               }`}
               {...register('terms', { 
                 required: 'You must agree to the terms' 
               })}
             />
-            <label htmlFor="terms" className="ml-2 block text-sm text-gray-900">
+            <label htmlFor="terms" className="ml-2 block text-sm text-white">
               I agree to the{' '}
-              <a href="#" className="font-medium text-blue-600 hover:text-blue-500">
+              <a href="#" className="font-medium text-sky-400 hover:text-sky-300">
                 Terms of Service
               </a>
               {' '}and{' '}
-              <a href="#" className="font-medium text-blue-600 hover:text-blue-500">
+              <a href="#" className="font-medium text-sky-400 hover:text-sky-300">
                 Privacy Policy
               </a>
             </label>
@@ -317,7 +317,7 @@ export default function Register() {
           <div>
             <motion.button
               type="submit"
-              className={`group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ${
+              className={`group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-sky-600 hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 ${
                 isLoading ? 'opacity-70 cursor-not-allowed' : ''
               }`}
               disabled={isLoading}

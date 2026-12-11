@@ -1,189 +1,195 @@
-'use client';
-
-import Image from "next/image";
+import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { ArrowRightIcon } from '@heroicons/react/24/solid';
+import { ArrowRightIcon, ShieldExclamationIcon, SparklesIcon, CodeBracketIcon } from '@heroicons/react/24/outline';
+import { site } from '@/lib/site';
+import { lastReviewed, exploits } from '@/content/ladder-integrity';
+import { commanders } from '@/content/coop';
 
 export default function Home() {
-  const [isHovered, setIsHovered] = useState(false);
-  
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center bg-blue-900 text-white overflow-hidden adaptive-dark-section">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-blue-800/70 z-10"></div>
-          <Image 
-            src="/file.svg" 
-            alt="StarCraft 2 Background" 
-            fill
-            style={{ objectFit: 'cover', objectPosition: 'center' }}
-            className="opacity-30"
-            priority
-          />
-        </div>
-        
-        <div className="container mx-auto px-4 z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden border-b border-slate-800">
+        <Image
+          src="/sc2.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover opacity-25"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/40 via-slate-950/80 to-slate-950" />
+        <div className="mx-auto max-w-6xl px-6 pb-24 pt-24 sm:pt-32">
+          <Link
+            href="/ladder-integrity"
+            className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs text-red-200 hover:border-red-400/60"
           >
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
-              Blizzard Legacy Game <span className="text-blue-300">Volunteer Platform</span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-white">
-              Join our community of C++ developers helping maintain and enhance Blizzard's legacy games like StarCraft 2.
+            <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+            Ladder integrity report updated {lastReviewed}
+            <ArrowRightIcon className="h-3 w-3" />
+          </Link>
+          <h1 className="mt-8 max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+            StarCraft II deserves a fair ladder and new co-op content.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            FixSC2 is a group of volunteer engineers. We document the exploits breaking ranked play, propose
+            concrete fixes, and design new co-op commanders. We have shipped our own RTS to show we can do the work.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/ladder-integrity"
+              className="rounded-md bg-white px-5 py-2.5 text-sm font-medium text-slate-950 hover:bg-slate-200"
+            >
+              Read the ladder report
+            </Link>
+            <a
+              href={site.starfall.githubUrl}
+              className="rounded-md border border-slate-700 px-5 py-2.5 text-sm font-medium text-white hover:border-slate-500"
+            >
+              Contribute on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Two problems */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <p className="eyebrow">What we are working on</p>
+        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-white">
+          Two things are pushing players away from the game.
+        </h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <Link
+            href="/ladder-integrity"
+            className="group rounded-xl border border-slate-800 bg-slate-900/50 p-8 transition-colors hover:border-slate-600"
+          >
+            <ShieldExclamationIcon className="h-6 w-6 text-red-400" />
+            <h3 className="mt-6 text-xl font-semibold text-white">The ladder is being hijacked</h3>
+            <p className="mt-3 leading-relaxed text-slate-400">
+              Cheaters are using the replay system to take over live ranked games, dropping opponents from matches,
+              and targeting streamers. We track every public report and propose fixes.
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link 
-                href="/opportunities"
-                className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-md text-lg font-medium transition duration-300"
+            <ul className="mt-6 space-y-2 text-sm text-slate-300">
+              {exploits.map((e) => (
+                <li key={e.id} className="flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-slate-500" />
+                  {e.name}
+                </li>
+              ))}
+            </ul>
+            <span className="mt-8 inline-flex items-center gap-1 text-sm text-sky-300 group-hover:gap-2 transition-all">
+              Full report <ArrowRightIcon className="h-4 w-4" />
+            </span>
+          </Link>
+          <Link
+            href="/coop"
+            className="group rounded-xl border border-slate-800 bg-slate-900/50 p-8 transition-colors hover:border-slate-600"
+          >
+            <SparklesIcon className="h-6 w-6 text-violet-400" />
+            <h3 className="mt-6 text-xl font-semibold text-white">Co-op has had no new commanders in years</h3>
+            <p className="mt-3 leading-relaxed text-slate-400">
+              Co-op players have mastered every commander. We are designing new ones, with mechanics and kits that
+              play differently from anything in the current roster.
+            </p>
+            <ul className="mt-6 space-y-2 text-sm text-slate-300">
+              {commanders.map((c) => (
+                <li key={c.slug} className="flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-slate-500" />
+                  {c.name} <span className="text-slate-500">· {c.faction}</span>
+                </li>
+              ))}
+            </ul>
+            <span className="mt-8 inline-flex items-center gap-1 text-sm text-sky-300 group-hover:gap-2 transition-all">
+              See the concepts <ArrowRightIcon className="h-4 w-4" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Starfall Command proof */}
+      <section className="border-y border-slate-800 bg-slate-900/40">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-5 md:items-center">
+          <div className="md:col-span-3">
+            <p className="eyebrow">Proof of work</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white">We built an RTS: Starfall Command</h2>
+            <p className="mt-5 leading-relaxed text-slate-400">
+              Proposals are cheap. Starfall Command is an original, deterministic 2.5D real-time
+              strategy game built in Godot 4 by the FixSC2 team. It shows we can build and maintain the kind of
+              systems StarCraft II needs fixed.
+            </p>
+            <p className="mt-4 leading-relaxed text-slate-400">
+              Development happens in the open, in the{' '}
+              <code className="font-mono text-sm text-slate-300">games/robos-rts</code> directory of the robos
+              repository, which also demonstrates KGraph-driven context engineering and AI-assisted game development. If you want to help improve StarCraft II, the best place to start is a
+              pull request to Starfall Command.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={site.starfall.playUrl}
+                className="rounded-md bg-sky-500 px-5 py-2.5 text-sm font-medium text-slate-950 hover:bg-sky-400"
               >
-                Browse Opportunities
-              </Link>
-              
-              <Link 
-                href="/register"
-                className="bg-transparent border-2 border-white hover:bg-white/10 text-white px-8 py-3 rounded-md text-lg font-medium transition duration-300"
+                Play Starfall Command
+              </a>
+              <a
+                href={site.starfall.githubUrl}
+                className="inline-flex items-center gap-2 rounded-md border border-slate-700 px-5 py-2.5 text-sm font-medium text-white hover:border-slate-500"
               >
-                Sign Up to Volunteer
-              </Link>
+                <CodeBracketIcon className="h-4 w-4" />
+                Source on GitHub
+              </a>
             </div>
-          </motion.div>
-        </div>
-        
-        {/* Scroll indicator */}
-        <motion.div 
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-          animate={{ y: [0, 12, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-        >
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            width="36" 
-            height="36" 
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="currentColor" 
-            strokeWidth="2" 
-            strokeLinecap="round" 
-            strokeLinejoin="round"
-            className="text-white/80"
-          >
-            <path d="M12 5v14"></path>
-            <path d="m19 12-7 7-7-7"></path>
-          </svg>
-        </motion.div>
-      </section>
-      
-      {/* Features Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Volunteer with Us?</h2>
-            <p className="text-lg text-gray-800 dark:text-gray-300 max-w-3xl mx-auto">
-              Help preserve gaming history while building your C++ skills and portfolio with real game development experience.
-            </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
-            <motion.div 
-              className="bg-gray-50 p-8 rounded-lg shadow-sm"
-              whileHover={{ y: -10 }}
-              transition={{ type: 'spring', stiffness: 300 }}
-            >
-              <div className="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Enhance Your C++ Skills</h3>
-              <p className="text-gray-600">
-                Work with professional game engine code and learn from experienced developers in a collaborative environment.
-              </p>
-            </motion.div>
-            
-            {/* Feature 2 */}
-            <motion.div 
-              className="bg-gray-50 p-8 rounded-lg shadow-sm"
-              whileHover={{ y: -10 }}
-              transition={{ type: 'spring', stiffness: 300 }}
-            >
-              <div className="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Build Your Portfolio</h3>
-              <p className="text-gray-600">
-                Add impressive game development experience to your resume with contributions to a major title.
-              </p>
-            </motion.div>
-            
-            {/* Feature 3 */}
-            <motion.div 
-              className="bg-gray-50 p-8 rounded-lg shadow-sm"
-              whileHover={{ y: -10 }}
-              transition={{ type: 'spring', stiffness: 300 }}
-            >
-              <div className="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Join Our Community</h3>
-              <p className="text-gray-600">
-                Connect with like-minded developers passionate about game development and legacy software maintenance.
-              </p>
-            </motion.div>
+          <div className="md:col-span-2">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800">
+              {[
+                ['Engine', 'Godot 4'],
+                ['Simulation', 'Deterministic, 2.5D'],
+                ['Source', 'Open source'],
+                ['Repository', 'nddipiazza/robos'],
+              ].map(([k, v]) => (
+                <div key={k} className="bg-slate-950 p-5">
+                  <dt className="text-xs text-slate-500">{k}</dt>
+                  <dd className="mt-1 text-sm font-medium text-white">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
-      
-      {/* CTA Section */}
-      <section 
-        className="py-20 bg-gradient-to-r from-blue-800 to-blue-900 text-white"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-        <div className="container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Make an Impact?</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">
-              Join our team of volunteer C++ developers and contribute to the legacy of one of gaming's most iconic RTS titles.
-            </p>
-            
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 10 }}
-            >
-              <Link 
-                href="/register" 
-                className="inline-flex items-center bg-white text-blue-800 px-8 py-3 rounded-md text-lg font-medium hover:bg-blue-50 transition duration-300"
-              >
-                Get Started Today
-                <motion.span
-                  animate={{ x: isHovered ? 5 : 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="ml-2"
-                >
-                  <ArrowRightIcon className="h-5 w-5" />
-                </motion.span>
-              </Link>
-            </motion.div>
-          </motion.div>
+
+      {/* How to help */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <p className="eyebrow">How to help</p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white">Pick the way that fits you.</h2>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-slate-800 bg-slate-800 md:grid-cols-3">
+          {[
+            {
+              title: 'Engineers',
+              text: 'Contribute to Starfall Command, or pick up an engineering proposal from the ladder report.',
+              href: site.starfall.githubUrl,
+              cta: 'Open the repository',
+            },
+            {
+              title: 'Players',
+              text: 'Report exploits in game, keep your replays, and send evidence so the report stays accurate.',
+              href: '/ladder-integrity#what-players-can-do',
+              cta: 'What to report',
+            },
+            {
+              title: 'Designers',
+              text: 'Propose a co-op commander. Concepts live in the site repository and are reviewed like code.',
+              href: '/coop#propose',
+              cta: 'Propose a commander',
+            },
+          ].map((c) => (
+            <div key={c.title} className="flex flex-col bg-slate-950 p-8">
+              <h3 className="font-semibold text-white">{c.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{c.text}</p>
+              <a href={c.href} className="mt-6 inline-flex items-center gap-1 text-sm text-sky-300 hover:text-sky-200">
+                {c.cta} <ArrowRightIcon className="h-4 w-4" />
+              </a>
+            </div>
+          ))}
         </div>
       </section>
     </>
